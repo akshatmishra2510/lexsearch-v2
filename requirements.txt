@@ -3,7 +3,8 @@ faiss-cpu
 scipy
 huggingface_hub
 numpy
-torch==2.1.0
-transformers==4.36.0
-sentence-transformers==2.2.2
-FlagEmbedding==1.2.5
+torch
+torchvision
+transformers
+sentence-transformers
+FlagEmbedding
