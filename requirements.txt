@@ -1,0 +1,8 @@
+streamlit
+FlagEmbedding
+faiss-cpu
+scipy
+transformers
+torch
+sentence-transformers
+huggingface_hub
