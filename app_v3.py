@@ -244,6 +244,15 @@ def aggregate_to_docs(reranked_chunks, final_docs=FINAL_DOCS):
 
 def search(query, year_from=None, year_to=None, act_filter=None,
            section_filter=None, top_n=FINAL_DOCS):
+    try:
+        idx, sparse_matrix, meta, doc_idx = load_index()
+        embedder                          = load_embedder()
+        tok, mdl                          = load_reranker()
+    except Exception as e:
+        st.error(f"Model loading failed: {type(e).__name__}: {e}")
+        import traceback
+        st.code(traceback.format_exc())
+        return []
 
     # Load everything lazily on first search
     idx, sparse_matrix, meta, doc_idx = load_index()
