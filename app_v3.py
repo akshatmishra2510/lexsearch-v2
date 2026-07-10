@@ -1,3 +1,4 @@
+from huggingface_hub import hf_hub_download
 import os
 os.environ["KMP_DUPLICATE_LIB_OK"] = "TRUE"
 
@@ -16,7 +17,24 @@ from transformers import AutoTokenizer, AutoModelForSequenceClassification
 from FlagEmbedding import BGEM3FlagModel
 
 # ── Config ──────────────────────────────────────────────────────────────────
-INDEX_DIR  = Path("lexsearch_faiss")
+INDEX_DIR = Path("lexsearch_faiss")
+INDEX_DIR.mkdir(exist_ok=True)
+
+@st.cache_resource(show_spinner="Downloading index files...")
+def download_index():
+    files = ["faiss_index.bin", "sparse_matrix.npz", "metadata.pkl"]
+    for fname in files:
+        dest = INDEX_DIR / fname
+        if not dest.exists():
+            hf_hub_download(
+                repo_id="AkshatJupitice/lexsearch-faiss-index",
+                filename=fname,
+                repo_type="dataset",
+                local_dir=str(INDEX_DIR),
+                token=os.environ.get("HF_TOKEN"),
+            )
+
+download_index()
 
 FIRST_PASS_K   = 100
 RRF_K          = 60
